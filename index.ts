@@ -23,6 +23,15 @@ const UnknownTechnologyConfigurations = ['ignore', 'polyfill'] as const
 type UnknownTechnologyConfiguration =
     typeof UnknownTechnologyConfigurations[number]
 // endregion
+/**
+ * Handles incoming requests by serving polyfill bundles for "/polyfill.*"
+ * urls configured via "excludes", "features", "flags" and "unknown" query
+ * parameters. Answers all other urls with status code 404 and failures with
+ * 500.
+ * @param request - Incoming request.
+ * @param response - Response to write to.
+ * @returns Promise resolving when the response has been ended.
+ */
 export const requestHandler = async (
     request: HTTPServerRequest, response: HTTPServerResponse
 ): Promise<void> => {
