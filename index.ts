@@ -40,7 +40,8 @@ export const requestHandler = async (
 
         if (request.url.startsWith('/polyfill.')) {
             // region parse query parameter
-            const queryParameter = url.parse(request.url, true).query
+            const parsedURL = url.parse(request.url, true)
+            const queryParameter = parsedURL.query
 
             let excludes: Array<string> = []
             for (const parameter of ([] as Array<string>).concat(
@@ -96,7 +97,8 @@ export const requestHandler = async (
             const configuration = {
                 excludes,
                 features: featureOptions,
-                minify: request.url.includes('.min.js?'),
+                // NOTE: Respects requests without query parameter as well.
+                minify: (parsedURL.pathname ?? '').endsWith('.min.js'),
                 uaString: request.headers['user-agent'],
                 unknown
             }
