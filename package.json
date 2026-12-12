@@ -14,9 +14,7 @@
     "url": "git+https://github.com/thaibault/polyfill-bundler.git"
   },
   "type": "module",
-  "bin": {
-    "polyfill-bundler": "index.js"
-  },
+  "bin": "index.js",
   "files": [
     "index.d.ts",
     "index.js"
