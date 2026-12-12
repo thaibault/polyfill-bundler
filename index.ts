@@ -144,8 +144,14 @@ instance.listen(
 )
 
 for (const name of CLOSE_EVENT_NAMES)
-    process.on(name, () => {
-        console.info(`\nGot "${name}" signal: stopping server.`)
+    process.on(name, (error?: unknown) => {
+        if (name === 'uncaughtException') {
+            // NOTE: Crashes have to be visible and reported via exit code.
+            console.error('Uncaught exception: stopping server.', error)
+
+            process.exitCode = 1
+        } else
+            console.info(`\nGot "${name}" signal: stopping server.`)
 
         instance.close(() => {
             console.info('Server stopped.')
